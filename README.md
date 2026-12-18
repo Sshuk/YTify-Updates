@@ -1,22 +1,22 @@
-# YTify для Windows
+# YTify for Windows
 
-[**Скачать последнюю версию для Windows x64**](https://github.com/Sshuk/YTify-Updates/releases/latest/download/YTify-light-win-x64.zip) · [Что изменилось](https://github.com/Sshuk/YTify-Updates/releases/latest)
+[**Download the latest version for Windows x64**](https://github.com/Sshuk/YTify-Updates/releases/latest/download/YTify-light-win-x64.zip) · [What has changed](https://github.com/Sshuk/YTify-Updates/releases/latest)
 
-## Как обновить YTify
+## How to update YTify
 
-Если в плеере есть раздел **Настройки → Обновления**, откройте его и нажмите **Проверить сейчас**. Если источник ещё не указан, один раз вставьте в поле **Источник обновлений** адрес ниже и нажмите **Подключить**.
+If the player has a **Settings → Updates** section, open it and click **Check now**. If no source has been specified yet, enter the address below into the **Update source** field and click **Connect**..
 
 ```text
 https://github.com/Sshuk/YTify-Updates
 ```
 
-Включите **Автообновление** для последующих выпусков. Плеер проверяет подпись описания выпуска и контрольную сумму архива. Плейлисты и настройки сохраняются при обновлении.
+Enable **Auto-update** for future releases. The player verifies the release description signature and the archive checksum. Playlists and settings are preserved during the update..
 
-## Первая установка
+## Initial setup
 
-1. Скачайте архив по ссылке выше и распакуйте всю папку YTify.
-2. Запустите **YTify.exe**. Для этой сборки нужен [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+1. Download the archive via the link above and extract the entire YTify folder.
+2. Run **YTify.exe**. This build requires [Microsoft Edge WebView2].(https://developer.microsoft.com/microsoft-edge/webview2/).
 
-## Переход из Discord
+## Redirect from Discord
 
-Обоим пользователям нужен запущенный YTify версии 1.9.1 или новее на ПК. Нажмите **Слушать** или **Исполнитель** в карточке активности. Если браузер запросит разрешение на открытие YTify, подтвердите переход.
+Both users need to have YTify version 1.9.1 or newer running on their PC. Click **Listen** or **Artist** within the activity card. If your browser asks for permission to open YTify, confirm that you want to proceed.
