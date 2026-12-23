@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>YTify</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;background:radial-gradient(ellipse at top,#193b32,#101313 72%);font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(90%,420px);text-align:center;padding:35px 12px}strong{font-size:23px;letter-spacing:-1px}svg{vertical-align:middle;margin-right:8px}h1{font-size:30px;line-height:1.15;overflow-wrap:anywhere;letter-spacing:-1px}
+p{color:#c6cecb}a{color:#77f5ad}#go{background:#52ec91;color:#081d0f;padding:14px 30px;border-radius:32px;font-weight:700;text-decoration:none;display:inline-block;margin:12px auto}a[hidden]{display:none!important}
+</style>
+<main><strong><svg width="32" height="32" viewBox="0 0 32 32"><path stroke="#52ec91" stroke-linecap="round" stroke-width="4" d="M4 13v6M10 7v18M16 3v26M22 10v12M28 14v4"/></svg>YTify</strong>
+<h1 id="title">YTify для Windows</h1><p id="description">Запусти YTify хотя бы один раз, чтобы открывать музыку из Discord.</p>
+<a id="go" hidden>Открыть в YTify</a>
+<p><a id="download" hidden>Скачать обновление</a></p></main>
+<script>
+const go=document.querySelector('#go'),download=document.querySelector('#download');
+const en=navigator.language.startsWith('en');
+const t=(ru,eng)=>en?eng:ru;
+const repo='https://github.com/Sshuk/YTify-Updates';
+if(/^https:\/\/github\.com\/[a-z\d-]+\/YTify-Updates$/i.test(repo)){
+ download.href=repo+'/releases/latest';download.hidden=false;
+ download.textContent=t('Скачать обновление','Download update');
+}
+function openRoute(){
+ const route=location.hash.slice(1);
+ const match=/^(?:track\/[\w-]{11}(?:\?t=\d{1,5}(?:&start=[1-9]\d{9})?)?|artist\/[\w-]{11}\?id=(?:UC[\w-]{22})?&name=(?:[\w.~-]|%[\da-fA-F]{2})+)$/.exec(route);
+ if(!match||route.length>512||window.top!==window){
+   go.hidden=true;go.removeAttribute('href');
+   document.querySelector('#title').textContent='YTify';
+   document.querySelector('#description').textContent=t('Открой ссылку на трек или исполнителя из Discord.','Open a track or artist link from Discord.');
+   return;
+ }
+ const artist=route.startsWith('artist/');
+ document.querySelector('#title').textContent=artist?new URLSearchParams(route.split('?')[1]).get('name'):t('Слушать трек','Listen to this track');
+ document.querySelector('#description').textContent=t('Разреши браузеру открыть YTify. Если ничего не произошло, запусти последнюю версию YTify на ПК один раз и нажми кнопку ниже.','Allow your browser to open YTify. If nothing happens, launch the latest YTify for Windows once and use the button below.');
+ go.href='ytify://open/'+route;go.hidden=false;go.textContent=t('Открыть в YTify','Open in YTify');
+ location.href=go.href;
+}
+window.addEventListener('hashchange',openRoute);
+openRoute();
+</script></html>
